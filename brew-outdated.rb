@@ -12,7 +12,7 @@
 # <swiftbar.hideSwiftBar>true</swiftbar.hideSwiftBar>
 # <swiftbar.schedule>*/30 * * * *</swiftbar.schedule>
 
-COMMAND = { update: "brew update", outdated: "brew outdated -v" }
+COMMAND = { update: "/opt/homebrew/bin/brew update", outdated: "/opt/homebrew/bin/brew outdated -v" }
 TITLE = { outdated: "更新パッケージ", none: "全て最新" }
 
 stdouts = {}

@@ -30,7 +30,7 @@ REGEXP_PRODUCT = Regexp.new(/"Product" += +"(.*?)"/)
 REGEXP_BATTERY = Regexp.new(/"BatteryPercent" += +(\d*)/)
 
 information = {}
-pre_name = ""
+pre_percent = ""
 color = "gray"
 battery = ""
 
@@ -38,10 +38,11 @@ battery = ""
   /\R/
 )
   .each_with_index do |line, index|
-    if REGEXP_PRODUCT.match(line)
+    if REGEXP_PRODUCT.match(line) && !pre_percent.empty?
+      information[REGEXP_PRODUCT.match(line)[1]] = pre_percent
       pre_name = REGEXP_PRODUCT.match(line)[1]
-    elsif REGEXP_BATTERY.match(line) && !pre_name.empty?
-      information[pre_name] = REGEXP_BATTERY.match(line)[1]
+    elsif REGEXP_BATTERY.match(line)
+      pre_percent = REGEXP_BATTERY.match(line)[1]
     end
   end
 
